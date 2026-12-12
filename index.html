@@ -338,7 +338,11 @@
                         <i data-lucide="sparkles" class="w-4 h-4 text-spdi-teal shrink-0"></i>
                         <span id="video-helper-caption">Spot publicitario animado SPDI · “La certeza también protege”</span>
                     </div>
-                    <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                    <div class="flex items-center gap-2 w-full sm:w-auto justify-end flex-wrap">
+                        <a id="open-drive-direct-btn" href="https://drive.google.com/file/d/1e-QVDVGpMwf7Wj0w0w1KrUBPancMLXyU/view?usp=sharing" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-spdi-teal/15 hover:bg-spdi-teal/25 text-spdi-teal font-semibold transition inline-flex items-center gap-1.5 border border-spdi-teal/30">
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            <span>Abrir en Drive</span>
+                        </a>
                         <button id="back-to-spot-btn" type="button" class="hidden px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition items-center gap-1.5">
                             <i data-lucide="tv" class="w-3.5 h-3.5 text-spdi-teal"></i>
                             <span>Volver al Spot Animado</span>
@@ -1061,10 +1065,15 @@
                 if (vimeoMatch) {
                     return { type: 'iframe', src: `https://player.vimeo.com/video/${vimeoMatch[1]}` };
                 }
-                // Google Drive preview
+                // Google Drive: intentar primero reproducción nativa HTML5 (mejor vista en teléfono) con respaldo iframe
                 const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
                 if (driveMatch) {
-                    return { type: 'iframe', src: `https://drive.google.com/file/d/${driveMatch[1]}/preview` };
+                    const fileId = driveMatch[1];
+                    return {
+                        type: 'drive-hybrid',
+                        directSrc: `https://drive.usercontent.google.com/download?id=${fileId}&export=download&confirm=t`,
+                        fallbackIframe: `https://drive.google.com/file/d/${fileId}/preview`
+                    };
                 }
                 // Enlace directo de archivo de video
                 return { type: 'video', src: url };
@@ -1078,7 +1087,16 @@
                 localVideoEl.pause();
                 embedIframeEl.src = '';
 
-                if (parsed.type === 'iframe') {
+                if (parsed.type === 'drive-hybrid') {
+                    localVideoEl.onerror = () => {
+                        localVideoEl.classList.add('hidden');
+                        embedIframeEl.src = parsed.fallbackIframe;
+                        embedIframeEl.classList.remove('hidden');
+                    };
+                    localVideoEl.src = parsed.directSrc;
+                    localVideoEl.classList.remove('hidden');
+                    localVideoEl.load();
+                } else if (parsed.type === 'iframe') {
                     embedIframeEl.src = parsed.src;
                     embedIframeEl.classList.remove('hidden');
                 } else {
@@ -1091,7 +1109,7 @@
                 setActiveTabStyle('custom');
                 backToSpotBtn.classList.remove('hidden');
                 backToSpotBtn.classList.add('inline-flex');
-                helperCaption.textContent = 'Reproduciendo video publicitario oficial SPDI';
+                helperCaption.textContent = 'Video publicitario oficial SPDI';
             }
 
             // Eventos de pestañas y botones de video

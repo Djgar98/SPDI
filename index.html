@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPDI | Seguro Protección Diagnóstica Integral — La certeza también protege</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        spdi: {
+                            blue: '#0A3D91',
+                            teal: '#00B4A6',
+                            green: '#4CAF50',
+                            purple: '#7B61FF',
+                            gray: '#6C757D',
+                            light: '#F8FAFC'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -5px rgba(10, 61, 145, 0.08)',
+                        'glow': '0 0 25px rgba(0, 180, 166, 0.25)'
+                    },
+                    keyframes: {
+                        ekg: {
+                            '0%': { strokeDashoffset: '300' },
+                            '100%': { strokeDashoffset: '0' }
+                        },
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' }
+                        },
+                        kenBurns: {
+                            '0%': { transform: 'scale(1)' },
+                            '100%': { transform: 'scale(1.06)' }
+                        }
+                    },
+                    animation: {
+                        'ekg-line': 'ekg 2.4s linear infinite',
+                        'float-slow': 'floatSlow 4s ease-in-out infinite',
+                        'ken-burns': 'kenBurns 7s ease-in-out alternate infinite'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-spdi-light text-slate-800 font-sans antialiased selection:bg-spdi-teal selection:text-white">
+
+    <!-- =====================================================================
+         1. BARRA DE NAVEGACIÓN SUPERIOR FIJA
+         ===================================================================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logotipo SPDI Personalizado -->
+                <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-spdi-blue via-[#00779c] to-spdi-teal p-1.5 shadow-md group-hover:scale-105 transition-transform">
+                        <!-- SVG Escudo, Corazón, Línea EKG, Cruz médica y Hoja -->
+                        <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Escudo -->
+                            <path d="M32 4L10 13V29C10 43.5 19.4 56.8 32 60C44.6 56.8 54 43.5 54 29V13L32 4Z" fill="white" fill-opacity="0.16" stroke="white" stroke-width="3" stroke-linejoin="round"/>
+                            <!-- Corazón interior -->
+                            <path d="M32 46C32 46 18 37.5 18 27.5C18 23.2 21.3 20 25.4 20C28 20 30.4 21.3 32 23.4C33.6 21.3 36 20 38.6 20C42.7 20 46 23.2 46 27.5C46 37.5 32 46 32 46Z" fill="white" fill-opacity="0.95"/>
+                            <!-- Línea EKG -->
+                            <path d="M20 31H26L28.5 25.5L32 36L35 28.5L37.5 31H44" stroke="#0A3D91" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Cruz Médica superior -->
+                            <path d="M47 9V15M44 12H50" stroke="#4CAF50" stroke-width="3" stroke-linecap="round"/>
+                            <!-- Hoja verde bienestar -->
+                            <path d="M46 48C51 47 55 42 55 37C50 37 46 41 46 48Z" fill="#4CAF50"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-2xl font-extrabold tracking-tight text-spdi-blue leading-none">SPDI</span>
+                        <span class="text-[10px] font-semibold uppercase tracking-wider text-spdi-teal mt-0.5">Protección Diagnóstica</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces de Navegación Desktop -->
+                <nav class="hidden lg:flex items-center space-x-7 text-sm font-medium text-slate-600">
+                    <a href="#inicio" class="hover:text-spdi-blue transition-colors">Inicio</a>
+                    <a href="#video-lanzamiento" class="hover:text-spdi-blue transition-colors flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-spdi-teal animate-pulse"></span>
+                        Video de Lanzamiento
+                    </a>
+                    <a href="#coberturas" class="hover:text-spdi-blue transition-colors">Coberturas</a>
+                    <a href="#planes" class="hover:text-spdi-blue transition-colors">Planes</a>
+                    <a href="#como-funciona" class="hover:text-spdi-blue transition-colors">Cómo Funciona</a>
+                    <a href="#cotizar" class="hover:text-spdi-blue transition-colors">Cotizar</a>
+                </nav>
+
+                <!-- Botón CTA y Menú Móvil -->
+                <div class="flex items-center gap-3">
+                    <a href="#cotizar" class="hidden sm:inline-flex items-center gap-2 bg-spdi-blue hover:bg-[#082f70] text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-md hover:shadow-lg transition-all">
+                        <span>Cotizar Ahora</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+            <a href="#inicio" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-spdi-light hover:text-spdi-blue">Inicio</a>
+            <a href="#video-lanzamiento" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-spdi-teal font-semibold hover:bg-spdi-light">Video de Lanzamiento</a>
+            <a href="#coberturas" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-spdi-light hover:text-spdi-blue">Coberturas</a>
+            <a href="#planes" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-spdi-light hover:text-spdi-blue">Planes y Precios</a>
+            <a href="#como-funciona" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-spdi-light hover:text-spdi-blue">Cómo Funciona</a>
+            <a href="#cotizar" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-spdi-light hover:text-spdi-blue">Cotizar Seguro</a>
+            <div class="pt-2">
+                <a href="#cotizar" class="mobile-link flex justify-center items-center gap-2 w-full bg-spdi-blue text-white font-semibold py-3 rounded-xl shadow">
+                    Cotizar Ahora
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. HERO SECTION
+         ===================================================================== -->
+    <section id="inicio" class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
+        <!-- Fondos decorativos suaves -->
+        <div class="absolute top-0 right-0 -translate-y-12 translate-x-1/4 w-[520px] h-[520px] rounded-full bg-spdi-teal/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 translate-y-1/4 -translate-x-1/4 w-[480px] h-[480px] rounded-full bg-spdi-blue/10 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Columna Izquierda: Mensaje Principal -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-spdi-blue/10 text-spdi-blue text-xs sm:text-sm font-semibold">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-spdi-teal"></i>
+                        <span>Innovación en Protección Personal de Salud Complementaria</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-extrabold text-slate-900 tracking-tight leading-[1.12]">
+                        Seguro Protección Diagnóstica Integral <span class="text-spdi-blue">(SPDI)</span>
+                    </h1>
+
+                    <p class="text-xl sm:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-spdi-blue via-spdi-teal to-spdi-green">
+                        “La certeza también protege”
+                    </p>
+
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Protegemos tu bienestar cuando un diagnóstico equivocado pone en riesgo tu salud, estabilidad económica y tranquilidad familiar.
+                    </p>
+
+                    <!-- Botones de Acción -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#video-lanzamiento" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-spdi-blue to-[#0c4cb5] hover:from-[#082f70] hover:to-spdi-blue text-white font-semibold px-7 py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all">
+                            <i data-lucide="play-circle" class="w-5 h-5 text-spdi-teal"></i>
+                            <span>Ver Video de Lanzamiento</span>
+                        </a>
+                        <a href="#planes" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-spdi-blue border-2 border-spdi-blue/20 font-semibold px-7 py-4 rounded-2xl transition-all">
+                            <span>Explorar Planes</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <!-- Indicadores Rápidos de Valor -->
+                    <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-500 font-medium">
+                        <span class="flex items-center gap-1.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-spdi-green"></i>
+                            Planes desde US$ 8/mes
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-spdi-green"></i>
+                            Junta Médica Independiente
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-spdi-green"></i>
+                            Cobertura Individual y Familiar
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Tarjetas de Confianza Rápida y Identidad Visual -->
+                <div class="lg:col-span-5 space-y-4">
+                    <!-- Tarjeta 1 -->
+                    <div class="bg-white p-5 rounded-2xl shadow-soft border border-slate-100 flex items-start gap-4 hover:-translate-y-1 transition-transform">
+                        <div class="w-12 h-12 rounded-xl bg-spdi-blue/10 text-spdi-blue flex items-center justify-center shrink-0">
+                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-base">Cobertura ante diagnóstico erróneo</h3>
+                            <p class="text-sm text-slate-600 mt-1">Indemnización económica directa y reembolso de estudios adicionales ante diagnósticos incorrectos o tardíos.</p>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 2 -->
+                    <div class="bg-white p-5 rounded-2xl shadow-soft border border-slate-100 flex items-start gap-4 hover:-translate-y-1 transition-transform">
+                        <div class="w-12 h-12 rounded-xl bg-spdi-teal/15 text-spdi-teal flex items-center justify-center shrink-0">
+                            <i data-lucide="stethoscope" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-base">Segunda opinión médica</h3>
+                            <p class="text-sm text-slate-600 mt-1">Validación oportuna con especialistas nacionales e internacionales antes de iniciar tratamientos complejos.</p>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 3 -->
+                    <div class="bg-white p-5 rounded-2xl shadow-soft border border-slate-100 flex items-start gap-4 hover:-translate-y-1 transition-transform">
+                        <div class="w-12 h-12 rounded-xl bg-spdi-purple/15 text-spdi-purple flex items-center justify-center shrink-0">
+                            <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-base">Respaldo integral 24/7</h3>
+                            <p class="text-sm text-slate-600 mt-1">Telemedicina especializada, acompañamiento psicológico familiar y orientación legal en todo momento.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. SECCIÓN DESTACADA DE VIDEO DE LANZAMIENTO (16:9)
+         ===================================================================== -->
+    <section id="video-lanzamiento" class="py-16 lg:py-24 bg-slate-900 text-white relative overflow-hidden">
+        <!-- Patrón decorativo de fondo -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#00B4A6 1px, transparent 1px); background-size: 28px 28px;"></div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-10 space-y-3">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-spdi-teal/20 text-spdi-teal text-xs font-bold uppercase tracking-wider">
+                    <i data-lucide="film" class="w-3.5 h-3.5"></i>
+                    Spot Oficial de Lanzamiento Comercial
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+                    Conoce cómo SPDI transforma la seguridad médica
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base">
+                    Cuando un diagnóstico cambia tu vida, contar con certeza médica y respaldo financiero marca la diferencia.
+                </p>
+            </div>
+
+            <!-- Contenedor Multimedia 16:9 -->
+            <div class="bg-slate-950 rounded-3xl p-2 sm:p-3 shadow-2xl border border-slate-800">
+                <!-- Pestañas de Selección Rápida: Spot Animado vs Video Propio / Enlace -->
+                <div class="flex flex-wrap items-center justify-between gap-2 px-2 pb-2.5">
+                    <div class="inline-flex p-1 rounded-xl bg-slate-900 border border-slate-800">
+                        <button id="tab-spot-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-spdi-teal text-slate-950 text-xs font-extrabold transition flex items-center gap-1.5">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                            <span>Spot Animado SPDI</span>
+                        </button>
+                        <button id="tab-custom-video-btn" type="button" class="px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white text-xs font-semibold transition flex items-center gap-1.5">
+                            <i data-lucide="video" class="w-3.5 h-3.5 text-spdi-teal"></i>
+                            <span>Video</span>
+                        </button>
+                    </div>
+                    <span id="video-mode-badge" class="text-[11px] text-slate-400 hidden sm:inline">Modo: Presentación Animada Interactiva</span>
+                </div>
+
+                <div id="video-wrapper" class="relative w-full aspect-video rounded-2xl overflow-hidden bg-gradient-to-br from-[#061c42] via-[#092a63] to-[#043b37] select-none">
+                    
+                    <!-- 1. Reproductor HTML5 para archivo MP4 local o URL directa .mp4 -->
+                    <video id="spdi-local-video" class="hidden w-full h-full object-cover bg-black" controls playsinline></video>
+
+                    <!-- 2. Reproductor Iframe para enlaces de YouTube / Vimeo / Google Drive -->
+                    <iframe id="spdi-embed-iframe" class="hidden w-full h-full border-0 bg-black" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+                    <!-- 4. SPOT PUBLICITARIO ANIMADO HTML5/CSS/JS INTEGRADO -->
+                    <div id="commercial-spot-stage" class="relative w-full h-full flex flex-col justify-between p-5 sm:p-10 overflow-hidden">
+                        <!-- Fondos animados de profundidad -->
+                        <div id="spot-bg-glow" class="absolute inset-0 bg-gradient-to-br from-[#0A3D91]/90 via-[#082559]/90 to-[#00B4A6]/40 animate-ken-burns pointer-events-none"></div>
+                        <div class="absolute -right-16 -top-16 w-72 h-72 rounded-full bg-spdi-teal/20 blur-3xl pointer-events-none"></div>
+                        <div class="absolute -left-16 -bottom-16 w-72 h-72 rounded-full bg-spdi-blue/30 blur-3xl pointer-events-none"></div>
+
+                        <!-- Cabecera del Spot -->
+                        <div class="relative z-10 flex items-center justify-between">
+                            <div class="flex items-center gap-2.5 bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15">
+                                <span id="spot-live-dot" class="w-2 h-2 rounded-full bg-spdi-green animate-ping"></span>
+                                <span class="text-[11px] sm:text-xs font-bold tracking-wider uppercase text-white">Lanzamiento Oficial · SPDI</span>
+                            </div>
+                            <span id="spot-timecode" class="text-xs font-mono bg-black/35 backdrop-blur-sm px-3 py-1 rounded-lg text-blue-100 border border-white/10">
+                                00:00 / 00:24
+                            </span>
+                        </div>
+
+                        <!-- Escenario Central Dinámico -->
+                        <div id="spot-scene-container" class="relative z-10 my-auto max-w-3xl mx-auto text-center px-2 transition-all duration-500">
+                            <!-- El contenido de cada escena se renderiza dinámicamente con animaciones -->
+                        </div>
+
+                        <!-- Barra Inferior de Progreso y Controles del Spot -->
+                        <div class="relative z-10 space-y-3">
+                            <!-- Línea de tiempo interactiva -->
+                            <div id="spot-timeline" class="w-full h-2 bg-white/20 rounded-full overflow-hidden cursor-pointer group" title="Haz clic para adelantar o retroceder">
+                                <div id="spot-progress-bar" class="h-full bg-gradient-to-r from-spdi-teal via-spdi-green to-white w-0 transition-all duration-150"></div>
+                            </div>
+
+                            <!-- Botones de reproducción -->
+                            <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
+                                <div class="flex items-center gap-2">
+                                    <button id="spot-play-pause-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-spdi-teal text-slate-950 font-extrabold hover:brightness-110 transition shadow-md">
+                                        <i id="spot-play-icon" data-lucide="pause" class="w-4 h-4"></i>
+                                        <span id="spot-play-label">Pausar</span>
+                                    </button>
+                                    <button id="spot-restart-btn" type="button" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white transition" title="Reiniciar spot">
+                                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                                    </button>
+                                    <button id="spot-sound-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-medium transition" title="Activar o silenciar música ambiental">
+                                        <i id="spot-sound-icon" data-lucide="volume-x" class="w-4 h-4 text-spdi-teal"></i>
+                                        <span id="spot-sound-label" class="hidden sm:inline">Activar Audio</span>
+                                    </button>
+                                </div>
+
+                                <!-- Indicadores de Escenas (1 a 4) -->
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" onclick="jumpToSpotScene(0)" class="spot-dot w-6 h-2 rounded-full bg-white transition-all" aria-label="Escena 1"></button>
+                                    <button type="button" onclick="jumpToSpotScene(1)" class="spot-dot w-2 h-2 rounded-full bg-white/40 transition-all" aria-label="Escena 2"></button>
+                                    <button type="button" onclick="jumpToSpotScene(2)" class="spot-dot w-2 h-2 rounded-full bg-white/40 transition-all" aria-label="Escena 3"></button>
+                                    <button type="button" onclick="jumpToSpotScene(3)" class="spot-dot w-2 h-2 rounded-full bg-white/40 transition-all" aria-label="Escena 4"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barra Discreta debajo del Marco 16:9 -->
+                <div class="mt-3 px-2 py-1.5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-400">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-spdi-teal shrink-0"></i>
+                        <span id="video-helper-caption">Spot publicitario animado SPDI · “La certeza también protege”</span>
+                    </div>
+                    <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                        <button id="back-to-spot-btn" type="button" class="hidden px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition items-center gap-1.5">
+                            <i data-lucide="tv" class="w-3.5 h-3.5 text-spdi-teal"></i>
+                            <span>Volver al Spot Animado</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. SECCIÓN DE COBERTURAS PRINCIPALES Y OPCIONALES
+         ===================================================================== -->
+    <section id="coberturas" class="py-16 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                <span class="text-spdi-teal font-bold text-xs uppercase tracking-widest">Respaldo Integral 360°</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">7 Coberturas Principales incluidas</h2>
+                <p class="text-slate-600 text-base">
+                    Diseñadas para proteger tu salud, tu bolsillo y la estabilidad emocional de tu familia frente a un diagnóstico erróneo, tardío o incompleto.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 1 -->
+                <div class="p-6 rounded-2xl bg-spdi-light border border-slate-200/80 hover:border-spdi-blue/40 transition shadow-sm">
+                    <div class="w-11 h-11 rounded-xl bg-spdi-blue text-white flex items-center justify-center mb-4">
+                        <i data-lucide="badge-dollar-sign" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-lg mb-2">1. Indemnización por Diagnóstico Erróneo</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Pago directo de la suma asegurada cuando una Junta Médica Independiente comprueba un diagnóstico incorrecto con perjuicio.</p>
+                </div>
+                <!-- 2 -->
+                <div class="p-6 rounded-2xl bg-spdi-light border border-slate-200/80 hover:border-spdi-teal/40 transition shadow-sm">
+                    <div class="w-11 h-11 rounded-xl bg-spdi-teal text-white flex items-center justify-center mb-4">
+                        <i data-lucide="stethoscope" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-lg mb-2">2. Segunda Opinión Médica</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Consultas con especialistas nacionales e internacionales, revisión de historial clínico e interpretación de resultados.</p>
+                </div>
+                <!-- 3 -->
+                <div class="p-6 rounded-2xl bg-spdi-light border border-slate-200/80 hover:border-spdi-green/40 transition shadow-sm">
+                    <div class="w-11 h-11 rounded-xl bg-spdi-green text-white flex items-center justify-center mb-4">
+                        <i data-lucide="receipt" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-lg mb-2">3. Reembolso de Gastos Adicionales</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Cubre nuevos exámenes, estudios diagnósticos, procedimientos complementarios y honorarios profesionales derivados.</p>
+                </div>
+                <!-- 4 -->
+                <div class="p-6 rounded-2xl bg-spdi-light border border-slate-200/80 hover:border-spdi-purple/40 transition shadow-sm">
+                    <div class="w-11 h-11 rounded-xl bg-spdi-purple text-white flex items-center justify-center mb-4">
+                        <i data-lucide="brain" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-lg mb-2">4. Atención Psicológica</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Acompañamiento emocional profesional para el titular, cónyuge e hijos dependientes ante el impacto del diagnóstico.</p>
+                </div>
+                <!-- 5 -->
+                <div class="p-6 rounded-2xl bg-spdi-light border border-slate-200/80 hover:border-spdi-blue/40 transition shadow-sm">
+                    <div class="w-11 h-11 rounded-xl bg-spdi-blue text-white flex items-center justify-center mb-4">
+                        <i data-lucide="briefcase-medical" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-lg mb-2">5. Incapacidad Temporal</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Compensación económica diaria cuando el error diagnóstico te impide trabajar temporalmente (con certificación médica).</p>
+                </div>
+                <!-- 6 -->
+                <div class="p-6 rounded-2xl bg-spdi-light border border-slate-200/80 hover:border-spdi-teal/40 transition shadow-sm">
+                    <div class="w-11 h-11 rounded-xl bg-spdi-teal text-white flex items-center justify-center mb-4">
+                        <i data-lucide="scale" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-lg mb-2">6. Asistencia Legal Especializada</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Orientación jurídica y evaluación preliminar en situaciones vinculadas con posibles negligencias médicas.</p>
+                </div>
+                <!-- 7 -->
+                <div class="p-6 rounded-2xl bg-spdi-light border border-slate-200/80 hover:border-spdi-green/40 transition shadow-sm sm:col-span-2 lg:col-span-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-spdi-green text-white flex items-center justify-center shrink-0">
+                            <i data-lucide="video" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-lg">7. Telemedicina Especializada 24/7</h3>
+                            <p class="text-sm text-slate-600 mt-0.5">Acceso inmediato a consultas virtuales, revisión documental médica y orientación diagnóstica oportuna desde cualquier lugar.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Acordeón de Coberturas Opcionales -->
+            <div class="mt-8 bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden">
+                <button id="optional-cov-toggle" type="button" class="w-full px-6 py-4 flex items-center justify-between text-left font-bold text-slate-800 hover:bg-slate-100/70 transition">
+                    <span class="flex items-center gap-2.5 text-sm sm:text-base">
+                        <i data-lucide="plus-circle" class="w-5 h-5 text-spdi-teal"></i>
+                        <span>Ver 8 Coberturas Opcionales Ampliadas</span>
+                    </span>
+                    <i id="optional-cov-icon" data-lucide="chevron-down" class="w-5 h-5 text-slate-500 transition-transform duration-200"></i>
+                </button>
+                <div id="optional-cov-panel" class="hidden px-6 pb-6 pt-2 border-t border-slate-200/80">
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm font-medium text-slate-700 pt-2">
+                        <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-spdi-teal shrink-0"></i>Segunda opinión internacional ampliada</div>
+                        <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-spdi-teal shrink-0"></i>Cobertura familiar integral</div>
+                        <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-spdi-teal shrink-0"></i>Gastos de traslado médico</div>
+                        <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-spdi-teal shrink-0"></i>Hospedaje para atención especializada</div>
+                        <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-spdi-teal shrink-0"></i>Protección enfermedades catastróficas</div>
+                        <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-spdi-teal shrink-0"></i>Cobertura ampliada para cáncer</div>
+                        <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-spdi-teal shrink-0"></i>Enfermedades cardiovasculares</div>
+                        <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-spdi-teal shrink-0"></i>Enfermedades raras</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. PLANES Y TARIFAS DE LANZAMIENTO
+         ===================================================================== -->
+    <section id="planes" class="py-16 lg:py-24 bg-spdi-light border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                <span class="text-spdi-blue font-bold text-xs uppercase tracking-widest">Estrategia de Penetración</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Planes accesibles para cada etapa</h2>
+                <p class="text-slate-600 text-base">Elige el nivel de protección ideal para ti y tu familia. Tarifas expresadas en Dólares (USD).</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 items-stretch">
+                <!-- Plan Básico -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-soft flex flex-col justify-between">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">Esencial</span>
+                        <h3 class="text-2xl font-extrabold text-slate-900 mt-3">Plan Básico</h3>
+                        <div class="my-4 flex items-baseline gap-1">
+                            <span class="text-4xl font-extrabold text-spdi-blue">US$ 8</span>
+                            <span class="text-sm text-slate-500">/ mes</span>
+                        </div>
+                        <ul class="space-y-2.5 text-sm text-slate-600 border-t border-slate-100 pt-4">
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-spdi-green shrink-0"></i>Indemnización base por diagnóstico erróneo</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-spdi-green shrink-0"></i>Segunda opinión médica nacional</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-spdi-green shrink-0"></i>Telemedicina especializada 24/7</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-spdi-green shrink-0"></i>Orientación legal preliminar</li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="selectPlanInQuote('Plan Básico', 8)" class="mt-7 w-full py-3.5 rounded-xl border-2 border-spdi-blue text-spdi-blue font-bold text-sm hover:bg-spdi-blue hover:text-white transition">
+                        Cotizar Plan Básico
+                    </button>
+                </div>
+
+                <!-- Plan Plus (Más Recomendado) -->
+                <div class="bg-white rounded-3xl p-7 border-2 border-spdi-teal shadow-xl relative flex flex-col justify-between">
+                    <span class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-gradient-to-r from-spdi-blue to-spdi-teal text-white text-xs font-bold shadow">
+                        Más Elegido
+                    </span>
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-spdi-teal/15 text-spdi-teal text-xs font-bold">Equilibrio Total</span>
+                        <h3 class="text-2xl font-extrabold text-slate-900 mt-3">Plan Plus</h3>
+                        <div class="my-4 flex items-baseline gap-1">
+                            <span class="text-4xl font-extrabold text-spdi-blue">US$ 15</span>
+                            <span class="text-sm text-slate-500">/ mes</span>
+                        </div>
+                        <ul class="space-y-2.5 text-sm text-slate-600 border-t border-slate-100 pt-4">
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-spdi-teal shrink-0"></i>Todo lo incluido en el Plan Básico</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-spdi-teal shrink-0"></i>Segunda opinión nacional e internacional</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-spdi-teal shrink-0"></i>Reembolso de estudios y exámenes adicionales</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-spdi-teal shrink-0"></i>Atención psicológica y subsidio por incapacidad</li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="selectPlanInQuote('Plan Plus', 15)" class="mt-7 w-full py-3.5 rounded-xl bg-gradient-to-r from-spdi-blue to-spdi-teal text-white font-bold text-sm shadow-md hover:opacity-95 transition">
+                        Cotizar Plan Plus
+                    </button>
+                </div>
+
+                <!-- Plan Premium -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-soft flex flex-col justify-between">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-spdi-purple/15 text-spdi-purple text-xs font-bold">Máxima Cobertura</span>
+                        <h3 class="text-2xl font-extrabold text-slate-900 mt-3">Plan Premium</h3>
+                        <div class="my-4 flex items-baseline gap-1">
+                            <span class="text-4xl font-extrabold text-spdi-blue">US$ 25</span>
+                            <span class="text-sm text-slate-500">/ mes</span>
+                        </div>
+                        <ul class="space-y-2.5 text-sm text-slate-600 border-t border-slate-100 pt-4">
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-spdi-purple shrink-0"></i>Suma asegurada máxima por diagnóstico erróneo</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-spdi-purple shrink-0"></i>Red internacional ampliada y seguimiento 24/7</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-spdi-purple shrink-0"></i>Sesiones psicológicas ampliadas para la familia</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-spdi-purple shrink-0"></i>Asistencia legal integral y prioridad clínica</li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="selectPlanInQuote('Plan Premium', 25)" class="mt-7 w-full py-3.5 rounded-xl border-2 border-spdi-blue text-spdi-blue font-bold text-sm hover:bg-spdi-blue hover:text-white transition">
+                        Cotizar Plan Premium
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         6. CÓMO FUNCIONA EL RECLAMO Y CONDICIONES DE PÓLIZA
+         ===================================================================== -->
+    <section id="como-funciona" class="py-16 lg:py-20 bg-white border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-2">
+                <span class="text-spdi-teal font-bold text-xs uppercase tracking-widest">Transparencia Contractual</span>
+                <h2 class="text-3xl font-extrabold text-slate-900">¿Cómo presentar un reclamo en 4 pasos?</h2>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-5 rounded-2xl bg-spdi-light border border-slate-200">
+                    <span class="w-8 h-8 rounded-lg bg-spdi-blue text-white font-bold text-sm flex items-center justify-center mb-3">1</span>
+                    <h3 class="font-bold text-slate-900 mb-1">Notificación</h3>
+                    <p class="text-xs sm:text-sm text-slate-600">Comunica a la aseguradora dentro de los primeros 30 días posteriores al conocimiento del diagnóstico erróneo.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-spdi-light border border-slate-200">
+                    <span class="w-8 h-8 rounded-lg bg-spdi-teal text-white font-bold text-sm flex items-center justify-center mb-3">2</span>
+                    <h3 class="font-bold text-slate-900 mb-1">Documentación</h3>
+                    <p class="text-xs sm:text-sm text-slate-600">Presenta tu expediente clínico, estudios diagnósticos, resultados de laboratorio y certificaciones médicas.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-spdi-light border border-slate-200">
+                    <span class="w-8 h-8 rounded-lg bg-spdi-green text-white font-bold text-sm flex items-center justify-center mb-3">3</span>
+                    <h3 class="font-bold text-slate-900 mb-1">Junta Médica</h3>
+                    <p class="text-xs sm:text-sm text-slate-600">Una Junta Médica Independiente evalúa objetivamente el caso y verifica el perjuicio ocasionado.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-spdi-light border border-slate-200">
+                    <span class="w-8 h-8 rounded-lg bg-spdi-purple text-white font-bold text-sm flex items-center justify-center mb-3">4</span>
+                    <h3 class="font-bold text-slate-900 mb-1">Resolución e Indemnización</h3>
+                    <p class="text-xs sm:text-sm text-slate-600">La aseguradora emite resolución dentro del plazo contractual y realiza el pago o reembolso correspondiente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         8. COTIZADOR DIGITAL INTERACTIVO
+         ===================================================================== -->
+    <section id="cotizar" class="py-16 lg:py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <span class="text-spdi-blue font-bold text-xs uppercase tracking-widest">Acceso Digital Inmediato</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Cotiza tu Seguro SPDI en segundos</h2>
+                <p class="text-slate-600 text-base">
+                    Personaliza tu plan, incluye a tu familia si lo deseas y obtén una estimación referencial inmediata de tu prima mensual.
+                </p>
+            </div>
+
+            <!-- COTIZADOR DIGITAL CENTRADO Y LIMPIO -->
+            <div class="bg-spdi-light rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-soft">
+                <div class="flex items-center justify-between flex-wrap gap-4 pb-6 mb-6 border-b border-slate-200/80">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-spdi-blue text-white flex items-center justify-center shadow-md">
+                            <i data-lucide="calculator" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">Cotizador Digital SPDI</h3>
+                            <p class="text-xs sm:text-sm text-slate-500">Simulación instantánea de prima mensual estimada en USD</p>
+                        </div>
+                    </div>
+                    <span class="px-3.5 py-1.5 rounded-full bg-spdi-teal/15 text-spdi-teal text-xs font-bold">
+                        Sin compromiso · Respuesta inmediata
+                    </span>
+                </div>
+
+                <form id="quote-form" class="space-y-6">
+                    <div class="grid sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="q-name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Nombre Completo</label>
+                            <input type="text" id="q-name" required placeholder="Ej. María Fernanda López" class="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-spdi-blue focus:ring-2 focus:ring-spdi-blue/20">
+                        </div>
+                        <div>
+                            <label for="q-age" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Edad del Titular (18 a 70 años)</label>
+                            <input type="number" id="q-age" min="18" max="70" value="32" required class="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-spdi-blue focus:ring-2 focus:ring-spdi-blue/20">
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="q-plan" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Plan Deseado</label>
+                            <select id="q-plan" class="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 text-sm font-medium focus:outline-none focus:border-spdi-blue focus:ring-2 focus:ring-spdi-blue/20">
+                                <option value="8">Plan Básico — US$ 8 / mes</option>
+                                <option value="15" selected>Plan Plus — US$ 15 / mes</option>
+                                <option value="25">Plan Premium — US$ 25 / mes</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="q-dependents" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Dependientes (Cónyuge / Hijos)</label>
+                            <select id="q-dependents" class="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 text-sm font-medium focus:outline-none focus:border-spdi-blue focus:ring-2 focus:ring-spdi-blue/20">
+                                <option value="0" selected>Solo Titular (0 dependientes)</option>
+                                <option value="1">+ 1 Dependiente (+US$ 5/mes)</option>
+                                <option value="2">+ 2 Dependientes (+US$ 9/mes)</option>
+                                <option value="3">Grupo Familiar 3+ (+US$ 12/mes)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Coberturas Opcionales Checkboxes -->
+                    <div>
+                        <span class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2.5">Coberturas Opcionales (Selecciona si deseas ampliar tu póliza)</span>
+                        <div class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-spdi-teal transition">
+                                <input type="checkbox" class="q-addon rounded text-spdi-blue focus:ring-spdi-blue" value="4" data-label="Segunda Opinión Internacional Ampliada">
+                                <span class="flex-1 text-slate-700 font-medium">2da Opinión Internacional Ampliada</span>
+                                <span class="font-bold text-spdi-teal">+US$ 4</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-spdi-teal transition">
+                                <input type="checkbox" class="q-addon rounded text-spdi-blue focus:ring-spdi-blue" value="5" data-label="Enfermedades Catastróficas y Oncológica">
+                                <span class="flex-1 text-slate-700 font-medium">Enf. Catastróficas / Cáncer</span>
+                                <span class="font-bold text-spdi-teal">+US$ 5</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-spdi-teal transition">
+                                <input type="checkbox" class="q-addon rounded text-spdi-blue focus:ring-spdi-blue" value="3" data-label="Traslado y Hospedaje Médico">
+                                <span class="flex-1 text-slate-700 font-medium">Traslado y Hospedaje Médico</span>
+                                <span class="font-bold text-spdi-teal">+US$ 3</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-spdi-teal transition">
+                                <input type="checkbox" class="q-addon rounded text-spdi-blue focus:ring-spdi-blue" value="3" data-label="Cardiovasculares y Enfermedades Raras">
+                                <span class="flex-1 text-slate-700 font-medium">Cardiovascular / Enf. Raras</span>
+                                <span class="font-bold text-spdi-teal">+US$ 3</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Resumen Dinámico del Cálculo -->
+                    <div class="bg-white rounded-2xl p-5 sm:p-6 border border-spdi-blue/20 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+                        <div class="text-center sm:text-left">
+                            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Prima Mensual Estimada</span>
+                            <div class="flex items-baseline justify-center sm:justify-start gap-2 mt-0.5">
+                                <span id="quote-total-display" class="text-4xl font-extrabold text-spdi-blue">US$ 15.00</span>
+                                <span class="text-sm text-slate-500 font-medium">/ mes (USD)</span>
+                            </div>
+                            <span id="quote-age-note" class="text-xs text-spdi-green font-semibold mt-1 inline-block">Tarifa estándar aplicada</span>
+                        </div>
+                        <button type="submit" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-spdi-blue to-spdi-teal hover:opacity-95 text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>Solicitar Cotización</span>
+                        </button>
+                    </div>
+
+                    <!-- Mensaje de Confirmación Inmediata -->
+                    <div id="quote-confirmation" class="hidden p-5 rounded-2xl bg-spdi-green/15 border border-spdi-green/30 text-slate-800 text-sm space-y-1.5">
+                        <div class="flex items-center gap-2 font-bold text-spdi-green text-base">
+                            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                            <span>¡Solicitud de Cotización Registrada!</span>
+                        </div>
+                        <p id="quote-confirmation-text" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         9. FOOTER INSTITUCIONAL
+         ===================================================================== -->
+    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8 items-center pb-8 border-b border-slate-800/80">
+                <!-- Marca -->
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-2xl font-extrabold text-white tracking-tight">SPDI</span>
+                        <span class="px-2.5 py-0.5 rounded-md bg-spdi-teal/20 text-spdi-teal text-xs font-semibold">Salud Complementaria</span>
+                    </div>
+                    <p class="text-sm text-slate-300 font-medium">Seguro Protección Diagnóstica Integral</p>
+                    <p class="text-xs text-spdi-teal font-semibold italic">“La certeza también protege”</p>
+                </div>
+
+                <!-- Enlaces rápidos -->
+                <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm justify-start md:justify-center">
+                    <a href="#inicio" class="hover:text-white transition">Inicio</a>
+                    <a href="#video-lanzamiento" class="hover:text-white transition">Video</a>
+                    <a href="#coberturas" class="hover:text-white transition">Coberturas</a>
+                    <a href="#planes" class="hover:text-white transition">Planes</a>
+                    <a href="#como-funciona" class="hover:text-white transition">Reclamos</a>
+                    <a href="#cotizar" class="hover:text-white transition">Cotizar</a>
+                </div>
+
+                <!-- Paleta de identidad visual -->
+                <div class="flex flex-col md:items-end space-y-2">
+                    <span class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Identidad Visual del Producto</span>
+                    <div class="flex items-center gap-2" title="Teoría de colores SPDI: Confianza, Salud, Bienestar, Apoyo Emocional y Transparencia">
+                        <span class="w-5 h-5 rounded-full bg-[#0A3D91] ring-2 ring-white/20" title="Azul: Confianza y Seguridad"></span>
+                        <span class="w-5 h-5 rounded-full bg-[#00B4A6] ring-2 ring-white/20" title="Turquesa: Salud e Innovación"></span>
+                        <span class="w-5 h-5 rounded-full bg-[#4CAF50] ring-2 ring-white/20" title="Verde: Bienestar y Prevención"></span>
+                        <span class="w-5 h-5 rounded-full bg-[#7B61FF] ring-2 ring-white/20" title="Morado: Apoyo Emocional"></span>
+                        <span class="w-5 h-5 rounded-full bg-[#F8FAFC] ring-2 ring-white/20" title="Blanco: Transparencia"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© 2026 Seguro Protección Diagnóstica Integral (SPDI). Material de Lanzamiento Comercial.</p>
+                <p>Póliza Modelo SPDI-000001 · Moneda: Dólares de los Estados Unidos (USD)</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT INTERACTIVO (Video, Guion, Coberturas, Cotizador y QR)
+         ===================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Inicializar iconos Lucide
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+
+            /* -----------------------------------------------------------------
+               1. MENÚ MÓVIL RESPONSIVO
+               ----------------------------------------------------------------- */
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+                document.querySelectorAll('.mobile-link').forEach(link => {
+                    link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+                });
+            }
+
+            /* -----------------------------------------------------------------
+               2. SPOT PUBLICITARIO ANIMADO HTML5 + AUDIO WEB AUDIO API + MP4 LOCAL
+               ----------------------------------------------------------------- */
+            // =================================================================
+            // CONFIGURACIÓN RÁPIDA: URL oficial del video publicitario en Drive
+            const DEFAULT_CUSTOM_VIDEO_URL = "https://drive.google.com/file/d/1e-QVDVGpMwf7Wj0w0w1KrUBPancMLXyU/view?usp=sharing"; 
+            // =================================================================
+
+            const spotStage = document.getElementById('commercial-spot-stage');
+            const localVideoEl = document.getElementById('spdi-local-video');
+            const embedIframeEl = document.getElementById('spdi-embed-iframe');
+            const tabSpotBtn = document.getElementById('tab-spot-btn');
+            const tabCustomVideoBtn = document.getElementById('tab-custom-video-btn');
+            const videoModeBadge = document.getElementById('video-mode-badge');
+            const backToSpotBtn = document.getElementById('back-to-spot-btn');
+            const helperCaption = document.getElementById('video-helper-caption');
+            const spotSceneContainer = document.getElementById('spot-scene-container');
+            const spotProgressBar = document.getElementById('spot-progress-bar');
+            const spotTimecode = document.getElementById('spot-timecode');
+            const spotPlayPauseBtn = document.getElementById('spot-play-pause-btn');
+            const spotPlayIcon = document.getElementById('spot-play-icon');
+            const spotPlayLabel = document.getElementById('spot-play-label');
+            const spotRestartBtn = document.getElementById('spot-restart-btn');
+            const spotSoundBtn = document.getElementById('spot-sound-btn');
+            const spotSoundIcon = document.getElementById('spot-sound-icon');
+            const spotSoundLabel = document.getElementById('spot-sound-label');
+            const spotDots = document.querySelectorAll('.spot-dot');
+
+            const SCENE_DURATION_SEC = 6;
+            const TOTAL_DURATION_SEC = 24;
+            let hasLoadedCustomVideo = false;
+            const spotScenes = [
+                {
+                    badge: 'Escena 1 · El Problema Real',
+                    html: `
+                        <div class="space-y-4 animate-fade-in">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-2xl bg-amber-400/20 border border-amber-300/30 flex items-center justify-center text-amber-300 animate-float-slow shadow-lg">
+                                <svg viewBox="0 0 120 40" class="w-12 h-6" fill="none">
+                                    <path d="M0 20 H30 L40 6 L52 34 L64 12 L72 20 H120" stroke="#FCD34D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="300" class="animate-ekg-line"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+                                ¿Y si el primer diagnóstico médico <span class="text-amber-300">no es el correcto</span>?
+                            </h3>
+                            <p class="text-sm sm:text-lg text-blue-100 max-w-2xl mx-auto leading-relaxed">
+                                Un diagnóstico erróneo o tardío retrasa tu tratamiento, multiplica los gastos médicos y pone en riesgo la tranquilidad de tu familia.
+                            </p>
+                        </div>
+                    `
+                },
+                {
+                    badge: 'Escena 2 · Presentación Oficial',
+                    html: `
+                        <div class="space-y-4">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-2xl bg-gradient-to-br from-spdi-blue to-spdi-teal p-3 border border-white/25 flex items-center justify-center animate-float-slow shadow-xl">
+                                <i data-lucide="shield-check" class="w-10 h-10 text-white"></i>
+                            </div>
+                            <div class="text-xs sm:text-sm font-bold uppercase tracking-widest text-spdi-teal">
+                                Nuevo Seguro de Salud Complementaria
+                            </div>
+                            <h3 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+                                Seguro Protección Diagnóstica Integral <span class="text-spdi-teal">(SPDI)</span>
+                            </h3>
+                            <p class="text-sm sm:text-lg text-blue-100 max-w-2xl mx-auto">
+                                Respaldo financiero inmediato y validación clínica independiente cuando más necesitas una respuesta correcta.
+                            </p>
+                        </div>
+                    `
+                },
+                {
+                    badge: 'Escena 3 · Cobertura 360°',
+                    html: `
+                        <div class="space-y-4">
+                            <h3 class="text-xl sm:text-3xl font-extrabold text-white">
+                                Todo lo que necesitas para recuperar tu tranquilidad
+                            </h3>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 pt-2 text-left">
+                                <div class="bg-white/10 backdrop-blur-md p-3 rounded-xl border border-white/15">
+                                    <i data-lucide="badge-dollar-sign" class="w-5 h-5 text-spdi-teal mb-1.5"></i>
+                                    <p class="text-xs sm:text-sm font-bold text-white">Indemnización</p>
+                                    <p class="text-[11px] text-blue-100">Por diagnóstico erróneo comprobado</p>
+                                </div>
+                                <div class="bg-white/10 backdrop-blur-md p-3 rounded-xl border border-white/15">
+                                    <i data-lucide="stethoscope" class="w-5 h-5 text-spdi-green mb-1.5"></i>
+                                    <p class="text-xs sm:text-sm font-bold text-white">2da Opinión</p>
+                                    <p class="text-[11px] text-blue-100">Especialistas nacionales e internacionales</p>
+                                </div>
+                                <div class="bg-white/10 backdrop-blur-md p-3 rounded-xl border border-white/15">
+                                    <i data-lucide="brain" class="w-5 h-5 text-purple-300 mb-1.5"></i>
+                                    <p class="text-xs sm:text-sm font-bold text-white">Apoyo Emocional</p>
+                                    <p class="text-[11px] text-blue-100">Atención psicológica para ti y tu familia</p>
+                                </div>
+                                <div class="bg-white/10 backdrop-blur-md p-3 rounded-xl border border-white/15">
+                                    <i data-lucide="scale" class="w-5 h-5 text-amber-300 mb-1.5"></i>
+                                    <p class="text-xs sm:text-sm font-bold text-white">Asistencia Legal</p>
+                                    <p class="text-[11px] text-blue-100">Y telemedicina especializada 24/7</p>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                },
+                {
+                    badge: 'Escena 4 · Llamado a la Acción',
+                    html: `
+                        <div class="space-y-4">
+                            <span class="inline-block px-4 py-1 rounded-full bg-spdi-green/20 border border-spdi-green/40 text-spdi-green text-xs sm:text-sm font-bold">
+                                Planes accesibles desde US$ 8 / mes
+                            </span>
+                            <h3 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+                                “La certeza también protege”
+                            </h3>
+                            <p class="text-sm sm:text-lg text-blue-100 max-w-xl mx-auto">
+                                Elige entre Plan Básico ($8), Plan Plus ($15) o Plan Premium ($25) y cotiza en línea hoy mismo.
+                            </p>
+                            <div class="pt-1">
+                                <a href="#cotizar" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-spdi-blue font-extrabold text-xs sm:text-sm shadow-lg hover:bg-blue-50 transition">
+                                    <span>Cotizar mi Plan SPDI</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+                    `
+                }
+            ];
+
+            let elapsedSec = 0;
+            let activeSceneIdx = -1;
+            let isSpotPlaying = true;
+            let spotTimer = null;
+
+            // Sintetizador suave opcional con Web Audio API (sin URLs externas)
+            let audioCtx = null;
+            let isSoundEnabled = false;
+            let chordInterval = null;
+
+            function playSoftChord(step) {
+                if (!isSoundEnabled) return;
+                try {
+                    if (!audioCtx) {
+                        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                        audioCtx = new AudioContextClass();
+                    }
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume();
+                    }
+                    const chords = [
+                        [261.63, 329.63, 392.00], // C major
+                        [220.00, 261.63, 329.63], // A minor
+                        [174.61, 220.00, 261.63], // F major
+                        [196.00, 246.94, 293.66]  // G major
+                    ];
+                    const freqs = chords[step % chords.length];
+                    const now = audioCtx.currentTime;
+
+                    freqs.forEach(freq => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now);
+
+                        gain.gain.setValueAtTime(0.0001, now);
+                        gain.gain.exponentialRampToValueAtTime(0.025, now + 0.4);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
+
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now);
+                        osc.stop(now + 2.9);
+                    });
+                } catch (e) {
+                    // Silenciar si el navegador bloquea audio sin interacción
+                }
+            }
+
+            function formatTime(sec) {
+                const s = Math.floor(sec);
+                return `00:${s < 10 ? '0' + s : s}`;
+            }
+
+            function updateSpotUI(forceSceneRender = false) {
+                const sceneIdx = Math.min(spotScenes.length - 1, Math.floor(elapsedSec / SCENE_DURATION_SEC));
+                if (sceneIdx !== activeSceneIdx || forceSceneRender) {
+                    activeSceneIdx = sceneIdx;
+                    spotSceneContainer.innerHTML = spotScenes[sceneIdx].html;
+                    if (window.lucide) lucide.createIcons();
+
+                    spotDots.forEach((dot, i) => {
+                        if (i === sceneIdx) {
+                            dot.classList.remove('w-2', 'bg-white/40');
+                            dot.classList.add('w-6', 'bg-white');
+                        } else {
+                            dot.classList.remove('w-6', 'bg-white');
+                            dot.classList.add('w-2', 'bg-white/40');
+                        }
+                    });
+                }
+
+                const pct = Math.min(100, (elapsedSec / TOTAL_DURATION_SEC) * 100);
+                spotProgressBar.style.width = `${pct}%`;
+                spotTimecode.textContent = `${formatTime(elapsedSec)} / ${formatTime(TOTAL_DURATION_SEC)}`;
+            }
+
+            function startSpotPlayback() {
+                if (spotTimer) clearInterval(spotTimer);
+                isSpotPlaying = true;
+                spotPlayLabel.textContent = 'Pausar';
+                spotPlayIcon.setAttribute('data-lucide', 'pause');
+                if (window.lucide) lucide.createIcons();
+
+                spotTimer = setInterval(() => {
+                    elapsedSec += 0.1;
+                    if (elapsedSec >= TOTAL_DURATION_SEC) {
+                        elapsedSec = 0; // Loop continuo de presentación
+                    }
+                    updateSpotUI();
+                }, 100);
+            }
+
+            function pauseSpotPlayback() {
+                if (spotTimer) {
+                    clearInterval(spotTimer);
+                    spotTimer = null;
+                }
+                isSpotPlaying = false;
+                spotPlayLabel.textContent = 'Reproducir';
+                spotPlayIcon.setAttribute('data-lucide', 'play');
+                if (window.lucide) lucide.createIcons();
+            }
+
+            window.jumpToSpotScene = function(index) {
+                elapsedSec = index * SCENE_DURATION_SEC;
+                updateSpotUI(true);
+            };
+
+            spotPlayPauseBtn.addEventListener('click', () => {
+                if (isSpotPlaying) {
+                    pauseSpotPlayback();
+                } else {
+                    startSpotPlayback();
+                }
+            });
+
+            spotRestartBtn.addEventListener('click', () => {
+                elapsedSec = 0;
+                updateSpotUI(true);
+                startSpotPlayback();
+            });
+
+            document.getElementById('spot-timeline').addEventListener('click', (e) => {
+                const rect = e.currentTarget.getBoundingClientRect();
+                const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+                elapsedSec = ratio * TOTAL_DURATION_SEC;
+                updateSpotUI(true);
+            });
+
+            spotSoundBtn.addEventListener('click', () => {
+                isSoundEnabled = !isSoundEnabled;
+                if (isSoundEnabled) {
+                    spotSoundLabel.textContent = 'Silenciar';
+                    spotSoundIcon.setAttribute('data-lucide', 'volume-2');
+                    let chordStep = 0;
+                    playSoftChord(chordStep++);
+                    chordInterval = setInterval(() => {
+                        if (isSpotPlaying && isSoundEnabled) playSoftChord(chordStep++);
+                    }, 3000);
+                } else {
+                    spotSoundLabel.textContent = 'Activar Audio';
+                    spotSoundIcon.setAttribute('data-lucide', 'volume-x');
+                    if (chordInterval) clearInterval(chordInterval);
+                }
+                if (window.lucide) lucide.createIcons();
+            });
+
+            // Iniciar Spot Animado al cargar la página
+            updateSpotUI(true);
+            startSpotPlayback();
+
+            function setActiveTabStyle(mode) {
+                if (mode === 'spot') {
+                    tabSpotBtn.className = 'px-3.5 py-1.5 rounded-lg bg-spdi-teal text-slate-950 text-xs font-extrabold transition flex items-center gap-1.5';
+                    tabCustomVideoBtn.className = 'px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white text-xs font-semibold transition flex items-center gap-1.5';
+                    videoModeBadge.textContent = 'Modo: Presentación Animada Interactiva';
+                } else {
+                    tabCustomVideoBtn.className = 'px-3.5 py-1.5 rounded-lg bg-spdi-teal text-slate-950 text-xs font-extrabold transition flex items-center gap-1.5';
+                    tabSpotBtn.className = 'px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white text-xs font-semibold transition flex items-center gap-1.5';
+                    videoModeBadge.textContent = 'Modo: Video Oficial SPDI';
+                }
+            }
+
+            function hideAllMediaViews() {
+                spotStage.classList.add('hidden');
+                localVideoEl.classList.add('hidden');
+                embedIframeEl.classList.add('hidden');
+            }
+
+            function parseEmbedUrl(rawUrl) {
+                const url = rawUrl.trim();
+                // YouTube watch / short / embed
+                const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+                if (ytMatch) {
+                    return { type: 'iframe', src: `https://www.youtube.com/embed/${ytMatch[1]}?rel=0` };
+                }
+                // Vimeo
+                const vimeoMatch = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+                if (vimeoMatch) {
+                    return { type: 'iframe', src: `https://player.vimeo.com/video/${vimeoMatch[1]}` };
+                }
+                // Google Drive preview
+                const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+                if (driveMatch) {
+                    return { type: 'iframe', src: `https://drive.google.com/file/d/${driveMatch[1]}/preview` };
+                }
+                // Enlace directo de archivo de video
+                return { type: 'video', src: url };
+            }
+
+            function loadCustomVideoFromUrl(rawUrl) {
+                if (!rawUrl || !rawUrl.trim()) return;
+                const parsed = parseEmbedUrl(rawUrl);
+                pauseSpotPlayback();
+                hideAllMediaViews();
+                localVideoEl.pause();
+                embedIframeEl.src = '';
+
+                if (parsed.type === 'iframe') {
+                    embedIframeEl.src = parsed.src;
+                    embedIframeEl.classList.remove('hidden');
+                } else {
+                    localVideoEl.src = parsed.src;
+                    localVideoEl.classList.remove('hidden');
+                    localVideoEl.play().catch(() => {});
+                }
+
+                hasLoadedCustomVideo = true;
+                setActiveTabStyle('custom');
+                backToSpotBtn.classList.remove('hidden');
+                backToSpotBtn.classList.add('inline-flex');
+                helperCaption.textContent = 'Reproduciendo video publicitario oficial SPDI';
+            }
+
+            // Eventos de pestañas y botones de video
+            tabSpotBtn.addEventListener('click', () => {
+                localVideoEl.pause();
+                hideAllMediaViews();
+                spotStage.classList.remove('hidden');
+                setActiveTabStyle('spot');
+                backToSpotBtn.classList.add('hidden');
+                backToSpotBtn.classList.remove('inline-flex');
+                helperCaption.textContent = 'Spot publicitario animado SPDI · “La certeza también protege”';
+                startSpotPlayback();
+            });
+
+            tabCustomVideoBtn.addEventListener('click', () => {
+                pauseSpotPlayback();
+                hideAllMediaViews();
+                setActiveTabStyle('custom');
+                backToSpotBtn.classList.remove('hidden');
+                backToSpotBtn.classList.add('inline-flex');
+
+                if (hasLoadedCustomVideo && (localVideoEl.src || embedIframeEl.src)) {
+                    if (embedIframeEl.src) {
+                        embedIframeEl.classList.remove('hidden');
+                    } else {
+                        localVideoEl.classList.remove('hidden');
+                    }
+                    helperCaption.textContent = 'Reproduciendo video publicitario oficial SPDI';
+                } else if (DEFAULT_CUSTOM_VIDEO_URL) {
+                    loadCustomVideoFromUrl(DEFAULT_CUSTOM_VIDEO_URL);
+                }
+            });
+
+            backToSpotBtn.addEventListener('click', () => {
+                tabSpotBtn.click();
+            });
+
+            // Cargar automáticamente el video oficial de Google Drive al iniciar
+            if (DEFAULT_CUSTOM_VIDEO_URL) {
+                loadCustomVideoFromUrl(DEFAULT_CUSTOM_VIDEO_URL);
+            }
+
+            /* -----------------------------------------------------------------
+               3. ACORDEÓN DE COBERTURAS OPCIONALES
+               ----------------------------------------------------------------- */
+            const optToggle = document.getElementById('optional-cov-toggle');
+            const optPanel = document.getElementById('optional-cov-panel');
+            const optIcon = document.getElementById('optional-cov-icon');
+
+            if (optToggle && optPanel && optIcon) {
+                optToggle.addEventListener('click', () => {
+                    optPanel.classList.toggle('hidden');
+                    optIcon.classList.toggle('rotate-180');
+                });
+            }
+
+            /* -----------------------------------------------------------------
+               4. COTIZADOR DIGITAL INTERACTIVO
+               ----------------------------------------------------------------- */
+            const qAge = document.getElementById('q-age');
+            const qPlan = document.getElementById('q-plan');
+            const qDependents = document.getElementById('q-dependents');
+            const qAddons = document.querySelectorAll('.q-addon');
+            const totalDisplay = document.getElementById('quote-total-display');
+            const ageNote = document.getElementById('quote-age-note');
+            const quoteForm = document.getElementById('quote-form');
+            const quoteConfirmation = document.getElementById('quote-confirmation');
+            const quoteConfirmationText = document.getElementById('quote-confirmation-text');
+
+            function calculateQuote() {
+                const basePrice = parseFloat(qPlan.value) || 15;
+                const age = parseInt(qAge.value, 10) || 30;
+                const depCount = parseInt(qDependents.value, 10) || 0;
+
+                // Ajuste por dependientes
+                const depMap = { 0: 0, 1: 5, 2: 9, 3: 12 };
+                const depCost = depMap[depCount] || 0;
+
+                // Ajuste referencial por tramo de edad
+                let ageFactor = 1.0;
+                if (age >= 50 && age < 60) {
+                    ageFactor = 1.15;
+                    ageNote.textContent = 'Incluye ajuste referencial (+15%) por tramo de edad 50-59 años';
+                } else if (age >= 60) {
+                    ageFactor = 1.30;
+                    ageNote.textContent = 'Incluye ajuste referencial (+30%) por tramo de edad 60+ años';
+                } else {
+                    ageNote.textContent = 'Tarifa estándar de lanzamiento aplicada (18-49 años)';
+                }
+
+                // Suma de coberturas opcionales
+                let addonsCost = 0;
+                qAddons.forEach(cb => {
+                    if (cb.checked) addonsCost += parseFloat(cb.value);
+                });
+
+                const total = (basePrice * ageFactor) + depCost + addonsCost;
+                totalDisplay.textContent = `US$ ${total.toFixed(2)}`;
+                return total.toFixed(2);
+            }
+
+            [qAge, qPlan, qDependents].forEach(el => el.addEventListener('change', calculateQuote));
+            qAge.addEventListener('input', calculateQuote);
+            qAddons.forEach(cb => cb.addEventListener('change', calculateQuote));
+
+            // Función global para preseleccionar plan desde las tarjetas de precios
+            window.selectPlanInQuote = function(planName, price) {
+                qPlan.value = String(price);
+                calculateQuote();
+                document.getElementById('cotizar').scrollIntoView({ behavior: 'smooth' });
+            };
+
+            quoteForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('q-name').value.trim();
+                const planLabel = qPlan.options[qPlan.selectedIndex].text.split('—')[0].trim();
+                const total = calculateQuote();
+
+                quoteConfirmationText.innerHTML = `Estimado/a <strong>${name}</strong>, hemos generado tu pre-cotización para el <strong>${planLabel}</strong> por un monto estimado de <strong>US$ ${total}/mes</strong>. Un asesor especializado de SPDI te contactará para validar tu solicitud.`;
+                quoteConfirmation.classList.remove('hidden');
+            });
+
+            calculateQuote();
+        });
+    </script>
+</body>
+</html>
